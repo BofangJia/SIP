@@ -182,4 +182,16 @@
       else done(false);
     });
   }
+
+  // Live upvote count from the Hugging Face paper page, shown once the paper has votes
+  var hfPaper = document.querySelector('.btn.hf-paper')
+  if (hfPaper) fetch('https://huggingface.co/api/papers/2612.06153')
+    .then(function (r) { return r.ok ? r.json() : null })
+    .then(function (d) {
+      if (!d || !(d.upvotes > 0)) return
+      var n = hfPaper.querySelector('.upvotes')
+      n.textContent = '\u25B2 ' + d.upvotes
+      n.hidden = false
+    })
+    .catch(function () {})
 })();

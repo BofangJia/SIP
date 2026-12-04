@@ -16,6 +16,7 @@ Official implementation of **[Aligning Imagination to Action: Self-Imagination P
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.06153-b31b1b)](https://arxiv.org/abs/2612.06153)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b)](https://arxiv.org/pdf/2612.06153)
+[![HF Paper](https://img.shields.io/badge/%F0%9F%A4%97%20HF-Paper-ffcc4d)](https://huggingface.co/papers/2612.06153)
 [![Project Page](https://img.shields.io/badge/Project-Page-2f6feb)](https://bofangjia.github.io/SIP/)
 [![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
@@ -107,7 +108,7 @@ under `$SIP_BASELINE_CODE`, with its released weights under `$SIP_BASELINE_WEIGH
 
 | Resource | Link |
 |---|---|
-| Paper | [arXiv](https://arxiv.org/abs/2612.06153) · [PDF](https://arxiv.org/pdf/2612.06153) |
+| Paper | [arXiv](https://arxiv.org/abs/2612.06153) · [PDF](https://arxiv.org/pdf/2612.06153) · [Hugging Face paper page](https://huggingface.co/papers/2612.06153) |
 | Project page | [bofangjia.github.io/SIP](https://bofangjia.github.io/SIP/) |
 
 ## Documentation
