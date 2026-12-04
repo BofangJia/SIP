@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIP: Aligning Imagination to Action</title>
+  <meta name="description" content="Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models. SIP supervises the world model with the futures it imagined in successful rollouts, with one binary success label per rollout and a frozen action expert.">
+  <meta property="og:title" content="Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models">
+  <meta property="og:description" content="SIP aligns imagination to action by supervising the world model with the futures it imagined in successful rollouts.">
+  <meta property="og:url" content="https://bofangjia.github.io/SIP/">
+  <meta property="og:image" content="https://bofangjia.github.io/SIP/static/hero/rest.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="./static/css/site.css?v=13">
+  <script defer src="./static/js/hero.js?v=13"></script>
+  <script defer src="./static/js/rollouts.js?v=13"></script>
+  <script defer src="./static/js/page.js?v=13"></script>
+</head>
+<body>
+
+
+<header class="hero" id="top">
+  <h1 class="sr-only">Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models</h1>
+  <div class="hero-pin">
+    <div class="stage-box">
+      <div class="stage under">
+        <video class="wall" muted playsinline loop preload="none" poster="./static/wall/wall_poster.jpg" aria-hidden="true">
+          <source src="./static/wall/wall.av1.mp4" type='video/mp4; codecs="av01.0.12M.10"'>
+          <source src="./static/wall/wall.mp4" type="video/mp4">
+        </video>
+        <div class="wall-shade"></div>
+        <img class="hero-rest" src="./static/hero/rest.jpg" alt="">
+      </div>
+      <canvas class="hero-gl" aria-hidden="true"></canvas>
+      <div class="stage over">
+        <p class="hero-sub">Self-Imagination Post-Training for World Action Models</p>
+      </div>
+    </div>
+    <div class="hero-meta"><div class="meta-in">
+      <p class="authors">
+        <span>Bofang Jia<sup>1&dagger;</sup></span>,
+        <span>Xinyang Song<sup>1</sup></span>,
+        <span>Runxu He<sup>1</sup></span>,
+        <span>Wei Xiao<sup>2</sup></span>,
+        <span>Fengyin Ke<sup>1</sup></span>,
+        <span>Haichao Liu<sup>1</sup></span>,
+        <span>Qi Zhang<sup>1</sup></span>,
+        <span>Bairan Zhang<sup>1</sup></span>,
+        <span>Zhenyu Wu<sup>3</sup></span>,
+        <span>Peizhi Tang<sup>1</sup></span>,
+        <span>Minghui Lin<sup>4</sup></span>,
+        <span>Shizhe Zhang<sup>1</sup></span>,
+        <span>Jingsong Liang<sup>1</sup></span>,
+        <span>Jingbo Gao<sup>1</sup></span>,
+        <span>Yuquan Xue<sup>1</sup></span>,
+        <span>Yudong Lin<sup>1</sup></span>,
+        <span>Wanhua Li<sup>1</sup></span>,
+        <span>Ziwei Wang<sup>1</sup></span>
+      </p>
+      <p class="affils">
+        <span><sup>1</sup>Nanyang Technological University</span>
+        <span><sup>2</sup>Fudan University</span>
+        <span><sup>3</sup>Beijing University of Posts and Telecommunications</span>
+        <span><sup>4</sup>National University of Singapore</span>
+        <span class="lead-note"><sup>&dagger;</sup>Project Lead</span>
+      </p>
+      <div class="links">
+        
+        <a class="btn" href="./static/paper/SIP.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3.5 3.5v9.5h-8.5z M9 1.5v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Paper</a>
+        <a class="btn soon" href="#" title="Coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10v11H3z M5.5 5.5h5 M5.5 8h5 M5.5 10.5h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>arXiv</a>
+        <a class="btn" href="#video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg>Video</a>
+        <a class="btn" href="https://github.com/BofangJia/SIP" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5 M10.5 4.5L14 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Code</a>
+        <a class="btn" href="#bibtex"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h4v4h-2.2l-1.3 3 M9 4.5h4v4h-2.2l-1.3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>BibTeX</a>
+      </div>
+    </div></div>
+    <div class="wall-caption">
+      <p>SIP <b>aligns imagination to action</b> by supervising the world model with <b class="y">the futures it imagined in
+        successful rollouts</b>.</p>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </div>
+</header>
+
+<main>
+
+
+
+<section class="block overview" id="overview">
+  <figure class="overview-fig">
+    <img src="./static/images/teaser.png" alt="Figure 1: the future imagined before the action differs from the observation recorded after execution, and SIP aligns imagination to action" width="1200" height="867">
+  </figure>
+  <div class="overview-text">
+    <p>We introduce Self-Imagination Post-Training (SIP), a post-training method that <b>aligns the imagination of a
+      World Action Model (WAM) to action</b> by supervising its world model with the futures it imagined in successful
+      rollouts.</p>
+    <p>The whole pipeline:</p>
+    <p>(1) First, the WAM runs closed-loop rollouts. Its world model imagines a future, the frozen action expert decodes
+      an action chunk from it, and each rollout receives one binary success label.</p>
+    <p>(2) Second, the futures imagined in successful rollouts become the training targets of the world model.</p>
+    <p>(3) Finally, the world model fits these targets with its native flow-matching objective, while the action expert
+      stays frozen.</p>
+    <p><b>Strong performance: SIP <span class="em">improves all seven base WAMs</span> on LIBERO and RoboTwin&nbsp;2.0,
+      generalizes zero-shot to unseen LIBERO-Plus perturbations, and raises the real-robot success rate of Long-WAM
+      <span class="em">from 63.75% to 85.00%</span> in the standard setting.</b></p>
+  </div>
+</section>
+
+
+
+<section class="block paper-section" id="video">
+  <h2 class="title">Video</h2>
+  <div class="video-frame">
+    <video controls playsinline preload="none" poster="./static/images/video_poster.jpg?v=4" src="./static/videos/sip_video.mp4"></video>
+  </div>
+</section>
+
+
+
+
+<div class="block results" id="results">
+  <div class="tabs" role="tablist" aria-label="Results">
+    <button class="tab" type="button" role="tab" id="tab-real" aria-controls="real-world" aria-selected="true">Real-World<span class="tab-more"> Robot</span></button>
+    <button class="tab" type="button" role="tab" id="tab-sim" aria-controls="simulation" aria-selected="false" tabindex="-1">Simulation<span class="tab-more"> Benchmarks</span></button>
+  </div>
+
+  <div class="panel" id="real-world" role="tabpanel" aria-labelledby="tab-real">
+    
+    <section class="paper-section" id="rollouts">
+      <h2 class="title">Long-WAM Before and After SIP</h2>
+      <p class="lede">Dual-arm AgileX PiPER, one rollout per task and condition at 4&times; speed. The badge gives the
+        success rate over 20 trials.</p>
+      <div class="filters" role="group" aria-label="Evaluation condition">
+        <button type="button" class="is-active" aria-pressed="true" data-filter="standard">Standard</button>
+        <button type="button" aria-pressed="false" data-filter="objects">Object Perturbations</button>
+        <button type="button" aria-pressed="false" data-filter="lighting">Dynamic Colored Lighting</button>
+        <button type="button" aria-pressed="false" data-filter="placements">Out-of-Distribution Placements</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="paper-section">
+      <h2 class="title">Real-World Success Rates</h2>
+      <p class="lede">Success rate (%) over 20 trials per task. The three perturbed conditions never appear in the
+        demonstrations or the post-training rollouts.</p>
+      <img class="fig" src="./static/images/real_results.png" alt="Real-world success rates of Long-WAM and FastWAM-IDM before and after SIP, with pi0 and pi0.5, under four conditions" width="2400" height="880" loading="lazy">
+    </section>
+
+    <section class="paper-section">
+      <h2 class="title">Imagined Futures</h2>
+      <p class="lede">From the same initial scene, Long-WAM imagines a misaligned fold and fails, while Long-WAM with SIP
+        imagines an aligned fold and succeeds.</p>
+      <img class="fig narrow" src="./static/images/visualization.png" alt="The futures Long-WAM imagines for Fold Towel before and after SIP" width="1600" height="753" loading="lazy">
+    </section>
+  </div>
+
+  <div class="panel" id="simulation" role="tabpanel" aria-labelledby="tab-sim" hidden>
+    
+    <section class="paper-section">
+      <h2 class="title">Gains on Seven Base WAMs</h2>
+      <p class="lede">Success rate (%) before and after SIP. LIBERO-Plus is zero-shot, and RoboTwin&nbsp;2.0 averages the
+        clean and randomized settings.</p>
+      <p class="legend"><span><i class="k-base"></i>Base model</span><span><i class="k-sip"></i>+ SIP</span></p>
+      <div class="charts">
+        <div class="chart">
+          <h3>LIBERO-Plus</h3>
+          <div class="db" style="--min: 70; --max: 85;">
+            <div class="db-grid" aria-hidden="true"><span style="--t: 70;" data-t="70"></span><span style="--t: 75;" data-t="75"></span><span style="--t: 80;" data-t="80"></span><span style="--t: 85;" data-t="85"></span></div>
+            <div class="db-row" style="--a: 76.08; --b: 80.15;"><span class="db-label">FastWAM-IDM</span><span class="db-track"><span class="db-line"></span><span class="db-dot base"></span><span class="db-dot sip"></span><span class="db-val base">76.08</span><span class="db-val sip">80.15</span></span></div>
+            <div class="db-row" style="--a: 75.47; --b: 80.67;"><span class="db-label">EasyWAM</span><span class="db-track"><span class="db-line"></span><span class="db-dot base"></span><span class="db-dot sip"></span><span class="db-val base">75.47</span><span class="db-val sip">80.67</span></span></div>
+            <div class="db-row" style="--a: 77.42; --b: 78.46;"><span class="db-label">GlanceWAM</span><span class="db-track"><span class="db-line"></span><span class="db-dot base"></span><span class="db-dot sip"></span><span class="db-val base">77.42</span><span class="db-val sip">78.46</span></span></div>
+          </div>
+          <p class="chart-note">On LIBERO, the three models rise from 98.65 to 99.25, 99.35 and 99.30.</p>
+        </div>
+        <div class="chart">
+          <h3>RoboTwin 2.0</h3>
+          <div class="db" style="--min: 70; --max: 100;">
+            <div class="db-grid" aria-hidden="true"><span style="--t: 70;" data-t="70"></span><span style="--t: 80;" data-t="80"></span><span style="--t: 90;" data-t="90"></span><span style="--t: 100;" data-t="100"></span></div>
+            <div class="db-row" style="--a: 91.79; --b: 93.51;"><span class="db-label">FlowWAM</span><span class="db-track"><span class="db-line"></span><span class="db-dot base"></span><span class="db-dot sip"></span><span class="db-val base">91.79</span><span class="db-val sip">93.51</span></span></div>
+            <div class="db-row" style="--a: 88.66; --b: 89.72;"><span class="db-label">OpenWAM</span><span class="db-track"><span class="db-line"></span><span class="db-dot base"></span><span class="db-dot sip"></span><span class="db-val base">88.66</span><span class="db-val sip">89.72</span></span></div>
+            <div class="db-row" style="--a: 94.31; --b: 94.85;"><span class="db-label">Long-WAM</span><span class="db-track"><span class="db-line"></span><span class="db-dot base"></span><span class="db-dot sip"></span><span class="db-val base">94.31</span><span class="db-val sip">94.85</span></span></div>
+            <div class="db-row" style="--a: 75.70; --b: 76.79;"><span class="db-label">InternW0&dagger;</span><span class="db-track"><span class="db-line"></span><span class="db-dot base"></span><span class="db-dot sip"></span><span class="db-val base">75.70</span><span class="db-val sip">76.79</span></span></div>
+          </div>
+          <p class="chart-note">&dagger; SIP collects only clean rollouts for InternW0, so its randomized setting is zero-shot.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-section">
+      <h2 class="title">Ablations</h2>
+      <p class="lede">FastWAM-IDM, success rate (%) on LIBERO-Plus. The base model scores 76.08.</p>
+      <div class="abl">
+        <table>
+          <tbody>
+            <tr><th colspan="2">Training target, one round</th></tr>
+            <tr><td>Recorded observations</td><td>68.49</td></tr>
+            <tr class="sip"><td>Imagined futures (SIP)</td><td>77.32</td></tr>
+            <tr><th colspan="2">Updated module, 12 rounds</th></tr>
+            <tr><td>Action expert</td><td>75.73</td></tr>
+            <tr><td>Both modules</td><td>79.83</td></tr>
+            <tr class="sip"><td>World model (SIP)</td><td>80.15</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <tbody>
+            <tr><th colspan="2">Success label, 12 rounds</th></tr>
+            <tr><td>All rollouts</td><td>78.99</td></tr>
+            <tr class="sip"><td>Successful rollouts (SIP)</td><td>80.15</td></tr>
+            <tr><th colspan="2">Lower sampling temperature, no training</th></tr>
+            <tr><td><i>T</i> = 0.8</td><td>75.92</td></tr>
+            <tr><td><i>T</i> = 0.14, as diverse as SIP</td><td>65.78</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+
+
+<section class="citation paper-section" id="bibtex">
+  <h2 class="title">Citation</h2>
+  <p>If you find SIP useful for your research, please cite our paper. <button class="copy" type="button">Copy BibTeX</button></p>
+
+<pre class="bib"><code>
+<span class="l">@article{jia2026sip,</span>
+<span class="l f">  title  = {Aligning Imagination to Action: <span class="nb">Self-Imagination</span> <span class="nb">Post-Training</span> for World Action Models},</span>
+<span class="l f">  author = {<span class="nb">Jia, Bofang</span> and <span class="nb">Song, Xinyang</span> and <span class="nb">He, Runxu</span> and <span class="nb">Xiao, Wei</span> and <span class="nb">Ke, Fengyin</span> and <span class="nb">Liu, Haichao</span> and <span class="nb">Zhang, Qi</span> and <span class="nb">Zhang, Bairan</span> and <span class="nb">Wu, Zhenyu</span> and <span class="nb">Tang, Peizhi</span> and <span class="nb">Lin, Minghui</span> and <span class="nb">Zhang, Shizhe</span> and <span class="nb">Liang, Jingsong</span> and <span class="nb">Gao, Jingbo</span> and <span class="nb">Xue, Yuquan</span> and <span class="nb">Lin, Yudong</span> and <span class="nb">Li, Wanhua</span> and <span class="nb">Wang, Ziwei</span>},</span>
+<span class="l f">  year   = {2026}</span>
+<span class="l">}</span>
+</code></pre>
+</section>
+
+
+</main>
+
+
+<footer class="ending" id="end">
+  <div class="end-pin">
+    <div class="stage-box end-box">
+      <div class="stage under">
+        <video class="wall end-wall" muted playsinline loop preload="none" poster="./static/wall/wall_poster.jpg" aria-hidden="true">
+          <source src="./static/wall/wall.av1.mp4" type='video/mp4; codecs="av01.0.12M.10"'>
+          <source src="./static/wall/wall.mp4" type="video/mp4">
+        </video>
+        <div class="wall-shade"></div>
+        <img class="end-rest" src="./static/end/rest.jpg" alt="" loading="lazy">
+      </div>
+      <canvas class="end-gl" aria-hidden="true"></canvas>
+    </div>
+    <div class="end-note">
+      <p>I am deeply grateful to my closest friends. They believed in this work before there was anything to show and
+        stood by me when it had little else. They asked for nothing in return. This project would not exist without
+        them.</p>
+    </div>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
+</footer>
+
+
+<div class="player" id="player" hidden>
+  <div class="player-box" role="dialog" aria-modal="true" aria-labelledby="player-title">
+    <div class="player-head">
+      <div>
+        <p class="player-cond" id="player-cond"></p>
+        <h3 class="player-title" id="player-title"></h3>
+      </div>
+      <div class="player-nav">
+        <button type="button" class="nav-btn" data-step="-1" aria-label="Previous rollout"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button type="button" class="nav-btn" data-step="1" aria-label="Next rollout"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        <button type="button" class="nav-btn close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+      </div>
+    </div>
+    <div class="player-pair" id="player-pair"></div>
+    <p class="player-note" id="player-note"></p>
+  </div>
+</div>
+
+</body>
+</html>
