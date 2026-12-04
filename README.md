@@ -12,9 +12,10 @@ Yudong Lin<sup>1</sup>, Wanhua Li<sup>1</sup>, Ziwei Wang<sup>1✉</sup>
 
 <sup>†</sup>Project Lead, <sup>✉</sup>Corresponding Author
 
-Official implementation of **[Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models](https://bofangjia.github.io/SIP/static/paper/SIP.pdf)**.
+Official implementation of **[Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models](https://arxiv.org/abs/2612.06153)**.
 
-[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b)](https://bofangjia.github.io/SIP/static/paper/SIP.pdf)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.06153-b31b1b)](https://arxiv.org/abs/2612.06153)
+[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b)](https://arxiv.org/pdf/2612.06153)
 [![Project Page](https://img.shields.io/badge/Project-Page-2f6feb)](https://bofangjia.github.io/SIP/)
 [![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
@@ -22,6 +23,7 @@ Official implementation of **[Aligning Imagination to Action: Self-Imagination P
 
 ## News
 
+- **[2026-12-04]** Our [paper is now available on arXiv](https://arxiv.org/abs/2612.06153).
 - **[2026-12-04]** Corrected LIBERO-Plus evaluation defaults: every model now uses the paper's
   220/280/300/520 control-step budgets. `--plus-budget extended` selects 400/400/400/700.
 - **[2026-12-03]** 🚀 **Code and project page released.** SIP post-training of seven World Action Models on LIBERO,
@@ -105,7 +107,7 @@ under `$SIP_BASELINE_CODE`, with its released weights under `$SIP_BASELINE_WEIGH
 
 | Resource | Link |
 |---|---|
-| Paper | [PDF](https://bofangjia.github.io/SIP/static/paper/SIP.pdf) |
+| Paper | [arXiv](https://arxiv.org/abs/2612.06153) · [PDF](https://arxiv.org/pdf/2612.06153) |
 | Project page | [bofangjia.github.io/SIP](https://bofangjia.github.io/SIP/) |
 
 ## Documentation
@@ -117,7 +119,7 @@ under `$SIP_BASELINE_CODE`, with its released weights under `$SIP_BASELINE_WEIGH
 
 ## Citation
 
-If you use SIP in your research, please cite our [paper](https://bofangjia.github.io/SIP/static/paper/SIP.pdf):
+If you use SIP in your research, please cite our [paper](https://arxiv.org/abs/2612.06153):
 
 ```bibtex
 @article{jia2026sip,
@@ -128,7 +130,9 @@ If you use SIP in your research, please cite our [paper](https://bofangjia.githu
             Wu, Zhenyu and Tang, Peizhi and Lin, Minghui and Zhang, Shizhe and
             Liang, Jingsong and Gao, Jingbo and Xue, Yuquan and Lin, Yudong and
             Li, Wanhua and Wang, Ziwei},
-  year   = {2026}
+  journal = {arXiv preprint arXiv:2612.06153},
+  year   = {2026},
+  url    = {https://arxiv.org/abs/2612.06153}
 }
 ```
 
